@@ -3,15 +3,12 @@
 
   inputs = {
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixpkgs-unstable";
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      treefmt-nix,
     }:
     let
       inherit (nixpkgs) lib;
@@ -26,7 +23,7 @@
           f rec {
             pkgs = nixpkgs.legacyPackages.${system};
             toolbox = pkgs.callPackage ./nix/packages { };
-            treefmtEval = treefmt-nix.lib.evalModule pkgs (import ./nix/treefmt.nix { inherit pkgs toolbox; });
+            treefmt = pkgs.treefmt.withConfig (import ./nix/treefmt.nix { inherit toolbox; });
           }
         );
     in
@@ -41,13 +38,13 @@
         }
       );
 
-      formatter = forAllSystems ({ treefmtEval, ... }: treefmtEval.config.build.wrapper);
+      formatter = forAllSystems ({ treefmt, ... }: treefmt);
 
       checks = forAllSystems (
-        { treefmtEval, ... }@args:
+        { treefmt, ... }@args:
         self.packages.${args.pkgs.stdenv.hostPlatform.system}
         // {
-          formatting = treefmtEval.config.build.check self;
+          formatting = treefmt.check self;
           devshell = self.devShells.${args.pkgs.stdenv.hostPlatform.system}.default;
         }
       );
@@ -56,12 +53,12 @@
         {
           pkgs,
           toolbox,
-          treefmtEval,
+          treefmt,
         }:
         {
           default = pkgs.callPackage ./nix/devshell.nix {
             inherit toolbox;
-            formatter = treefmtEval.config.build.wrapper;
+            formatter = treefmt;
           };
         }
       );

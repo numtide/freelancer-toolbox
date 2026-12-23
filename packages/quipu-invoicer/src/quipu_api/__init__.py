@@ -117,8 +117,9 @@ class QuipuAPI:
                 return QuipuResponse(**response.json())
             except requests.HTTPError:
                 self.log.exception("HTTP error for %s %s", method, url)
+                # A Response is falsy for error statuses, so compare with None
                 if (
-                    response
+                    response is not None
                     and response.status_code == 401
                     and attempts < max_retries - 1
                 ):

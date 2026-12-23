@@ -292,9 +292,9 @@ class PaperlessClient:
 
     def get_task_status(self, task_id: str) -> Task | None:
         """Get task status by task_id."""
-        response = self._request("GET", "/api/tasks/", params={"task_id": task_id})
-        # The tasks endpoint returns an array, not a paginated response
-        tasks = cast("list[dict[str, Any]]", response)
+        response: Any = self._request("GET", "/api/tasks/", params={"task_id": task_id})
+        # Older Paperless-ngx versions return a plain array instead of a page
+        tasks = response["results"] if isinstance(response, dict) else response
         if not tasks:
             return None
 

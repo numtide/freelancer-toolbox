@@ -11,6 +11,8 @@ pkgs.python3.pkgs.buildPythonApplication {
     hatchling
   ];
 
+  nativeCheckInputs = [ pkgs.python3.pkgs.pytestCheckHook ];
+
   pythonImportsCheck = [ "paperless_cli" ];
 
   meta = with pkgs.lib; {

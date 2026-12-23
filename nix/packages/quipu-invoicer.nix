@@ -19,7 +19,7 @@ pkgs.python3.pkgs.buildPythonApplication rec {
     requests
   ];
 
-  doCheck = false;
+  nativeCheckInputs = [ pkgs.python3.pkgs.pytestCheckHook ];
 
   meta.mainProgram = pname;
 }

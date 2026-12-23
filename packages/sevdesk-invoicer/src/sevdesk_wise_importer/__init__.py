@@ -5,7 +5,7 @@
 
 import argparse
 import csv
-import datetime
+import datetime as dt
 import json
 import os
 import sys
@@ -217,8 +217,8 @@ def import_record(
 
     import_state.add(transaction_id)
     # What timezone is this?
-    created_on = datetime.datetime.strptime(record["Created on"], "%Y-%m-%d %H:%M:%S")
-    finished_on = datetime.datetime.strptime(record["Finished on"], "%Y-%m-%d %H:%M:%S")
+    created_on = dt.datetime.strptime(record["Created on"], "%Y-%m-%d %H:%M:%S")
+    finished_on = dt.datetime.strptime(record["Finished on"], "%Y-%m-%d %H:%M:%S")
     if created_on > finished_on:
         print(
             f"WARNING: Transaction {transaction_id} has created_on > finished_on, skipping",

@@ -16,6 +16,9 @@ ignore = [
   # commented out code
   "ERA001",
 
+  # Missing copyright notice, no file here carries one
+  "CPY001",
+
   # Unused function argument
   "ARG001",
   "ARG002",
@@ -49,6 +52,7 @@ ignore = [
   "PLR0915",
   # Too many arguments in function definition
   "PLR0913",
+  "PLR0917",
   "PLR0912", # Too many branches
   # $X is too complex
   "C901",

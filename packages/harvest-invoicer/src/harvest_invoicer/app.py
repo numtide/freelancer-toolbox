@@ -784,9 +784,10 @@ def create_app(
             try:
                 _apply_draft(stored_draft)
                 app.state["draft_restored"] = True  # type: ignore[attr-defined]
-            except Exception:  # noqa: BLE001 — a corrupt draft must never
-                # prevent the editor from starting.  Roll back whatever was
-                # partially applied and drop the bad record.
+            except Exception:
+                # A corrupt draft must never prevent the editor from starting.
+                # Roll back whatever was partially applied and drop the bad
+                # record.
                 app.logger.warning("Ignoring corrupt draft", exc_info=True)
                 _apply_draft(fresh_state)
                 clear_draft(db_path)
@@ -1953,7 +1954,8 @@ def create_app(
             # PDF was already emailed, the modal warns and asks first.
             try:
                 pdf, inv, cur_client, _key = _render_snapshot()
-            except Exception:  # noqa: BLE001 — the send itself reports render errors
+            except Exception:
+                # The send itself reports render errors.
                 app.logger.debug("Resend check skipped: render failed", exc_info=True)
                 pdf = b""
             record = _sent_entry(pdf, inv.number) if pdf else None

@@ -113,10 +113,10 @@ class QuipuAPI:
                     timeout=20,
                 )
                 response.raise_for_status()
-                self.log.debug(f"Response from {method} {url}: {response.text}")
+                self.log.debug("Response from %s %s: %s", method, url, response.text)
                 return QuipuResponse(**response.json())
             except requests.HTTPError:
-                self.log.exception(f"HTTP error for {method} {url}")
+                self.log.exception("HTTP error for %s %s", method, url)
                 if (
                     response
                     and response.status_code == 401
@@ -127,11 +127,15 @@ class QuipuAPI:
                 else:
                     raise
             except requests.RequestException:
-                self.log.exception(f"Request error for {method} {url}")
+                self.log.exception("Request error for %s %s", method, url)
                 raise
 
             self.log.warning(
-                f"Retrying {method} request to {endpoint}. Attempt {attempts + 1}/{max_retries}."
+                "Retrying %s request to %s. Attempt %s/%s.",
+                method,
+                endpoint,
+                attempts + 1,
+                max_retries,
             )
             sleep(2**attempts)  # Exponential backoff
             attempts += 1
@@ -151,7 +155,7 @@ class QuipuAPI:
         return self._make_request("PATCH", endpoint, data=data)
 
     def list_invoices(
-        self, page: int = 1, include_items: bool = False
+        self, page: int = 1, *, include_items: bool = False
     ) -> QuipuResponse:
         endpoint = "invoices"
         params = {"page[number]": page, "include": "items" if include_items else None}

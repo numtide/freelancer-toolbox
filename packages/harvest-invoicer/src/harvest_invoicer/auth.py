@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import time
 from datetime import timedelta
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 from urllib.parse import urlencode, urlsplit
 
 from authlib.integrations.flask_client import OAuth
@@ -82,6 +82,7 @@ class _SessionInterface(SecureCookieSessionInterface):
     def __init__(self, force_secure: bool) -> None:
         self.force_secure = force_secure
 
+    @override
     def get_cookie_secure(self, app: Flask) -> bool:
         return self.force_secure or request.is_secure
 

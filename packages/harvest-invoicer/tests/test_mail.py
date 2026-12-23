@@ -271,7 +271,6 @@ class TestSender:
                 inv,
                 {"name": "J", "email": "j@x.test"},
                 {},
-                {},
                 to="a@x.test",
                 subject="S",
                 message="M",

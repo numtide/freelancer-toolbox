@@ -132,7 +132,7 @@ class InvoiceOperations:
 
         if response.get("objects"):
             invoice_data = response["objects"][0]
-            # TODO: Create proper from_dict method for Invoice
+            # Only some of the returned fields are filled in
             invoice = Invoice()
             invoice.id = invoice_data.get("id")
             invoice.object_name = invoice_data.get("objectName")
@@ -260,7 +260,7 @@ class InvoiceOperations:
         )
 
         if response.get("objects"):
-            # TODO: Proper from_dict implementation
+            # Only the id is filled in
             invoice = Invoice()
             invoice.id = response["objects"].get("id")
             return invoice

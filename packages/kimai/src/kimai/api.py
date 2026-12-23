@@ -50,7 +50,7 @@ class KimaiAPI:
 
         return all_entries
 
-    def get_visible_projects(self, billable: bool = False) -> list[dict[str, Any]]:
+    def get_visible_projects(self, *, billable: bool = False) -> list[dict[str, Any]]:
         endpoint = "/api/projects"
         data: dict[str, Any] = {
             "visible": 1,
@@ -88,6 +88,7 @@ class KimaiAPI:
         user_id: int,
         customer_id: int,
         project_id: int,
+        *,
         billable: bool = True,
     ) -> list[dict[str, Any]]:
         endpoint = "/api/timesheets"

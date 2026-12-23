@@ -716,11 +716,11 @@ def serve(
 
     if demo:
 
-        def _fetch(ps: date, pe: date) -> list[InvoiceLine]:
+        def _fetch(_ps: date, _pe: date, /) -> list[InvoiceLine]:
             return make_demo_lines()
     else:
 
-        def _fetch(ps: date, pe: date) -> list[InvoiceLine]:
+        def _fetch(ps: date, pe: date, /) -> list[InvoiceLine]:
             # Resolve the user filter at call time: harvest_user edited in
             # Settings applies to the next fetch without restarting.
             cur_user = str(issuer.get("harvest_user") or "").strip() or None

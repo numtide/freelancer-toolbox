@@ -98,10 +98,10 @@ class PaperlessClient:
             body = json.dumps(data).encode("utf-8")
 
         # Log HTTP request
-        logger.debug(f"HTTP Request: {method} {url}")
-        logger.debug(f"Headers: {_redact(headers)}")
+        logger.debug("HTTP Request: %s %s", method, url)
+        logger.debug("Headers: %s", _redact(headers))
         if data:
-            logger.debug(f"Body: {json.dumps(data, indent=2)}")
+            logger.debug("Body: %s", json.dumps(data, indent=2))
 
         request = urllib.request.Request(url, data=body, headers=headers, method=method)
 
@@ -109,20 +109,20 @@ class PaperlessClient:
             with urllib.request.urlopen(request) as response:
                 response_body = None
                 if response.status == 204:  # No content
-                    logger.debug(f"HTTP Response: {response.status} No Content")
+                    logger.debug("HTTP Response: %s No Content", response.status)
                     return {}
 
                 response_text = response.read().decode("utf-8")
                 response_body = json.loads(response_text)
-                logger.debug(f"HTTP Response: {response.status}")
+                logger.debug("HTTP Response: %s", response.status)
                 logger.debug(
-                    f"Response body: {json.dumps(_redact(response_body), indent=2)}"
+                    "Response body: %s", json.dumps(_redact(response_body), indent=2)
                 )
                 return cast("dict[str, Any]", response_body)
         except urllib.error.HTTPError as e:
             error_body = e.read().decode("utf-8")
-            logger.debug(f"HTTP Error: {e.code}")
-            logger.debug(f"Error body: {error_body}")
+            logger.debug("HTTP Error: %s", e.code)
+            logger.debug("Error body: %s", error_body)
             error_msg = f"HTTP {e.code}: {error_body}"
             raise PaperlessAPIError(error_msg) from e
 
@@ -205,7 +205,7 @@ class PaperlessClient:
         """Get document metadata."""
         return self._request("GET", f"/api/documents/{document_id}/metadata/")
 
-    def download_document(self, document_id: int, original: bool = False) -> bytes:
+    def download_document(self, document_id: int, *, original: bool = False) -> bytes:
         """Download a document."""
         endpoint = f"/api/documents/{document_id}/download/"
         params = {"original": "true"} if original else None
@@ -281,8 +281,8 @@ class PaperlessClient:
                 return {"status": "success"}
         except urllib.error.HTTPError as e:
             error_body = e.read().decode("utf-8")
-            logger.debug(f"HTTP Error: {e.code}")
-            logger.debug(f"Error body: {error_body}")
+            logger.debug("HTTP Error: %s", e.code)
+            logger.debug("Error body: %s", error_body)
             error_msg = f"HTTP {e.code}: {error_body}"
             raise PaperlessAPIError(error_msg) from e
 

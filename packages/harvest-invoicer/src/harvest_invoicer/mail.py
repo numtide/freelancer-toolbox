@@ -345,7 +345,6 @@ def send_invoice_email(
     pdf: bytes,
     invoice: Invoice,
     issuer: dict[str, object],
-    client: dict[str, str],
     config: dict[str, Any],
     *,
     to: str,

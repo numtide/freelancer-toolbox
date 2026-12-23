@@ -18,14 +18,14 @@ def pprint(data: Any) -> None:
 
 
 def load_invoice_data(
-    ctx: click.Context, param: click.Parameter, value: str | None
+    _ctx: click.Context, _param: click.Parameter, value: str | None
 ) -> Any:
     if value is not None:
         return json.loads(Path(value).read_text())
     return None
 
 
-def set_log_level(ctx: click.Context, param: click.Parameter, value: str) -> str:
+def set_log_level(_ctx: click.Context, _param: click.Parameter, value: str) -> str:
     if value:
         logging.basicConfig(
             level=getattr(logging, value.upper()),

@@ -134,7 +134,7 @@ def get_document(client: PaperlessClient, cmd: DocumentsGetCommand) -> None:
     """Get document details or download it."""
     if cmd.download:
         # Download the document
-        content = client.download_document(cmd.document_id, cmd.original)
+        content = client.download_document(cmd.document_id, original=cmd.original)
 
         if cmd.output:
             output_path = cmd.output

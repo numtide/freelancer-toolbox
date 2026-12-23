@@ -178,8 +178,7 @@ def generate_report(options: ReportOptions) -> None:
 
         # Group entries by (activity, date) so we can round each day's
         # hours up to the nearest 30-minute block before summing.
-        #   key: activity_id
-        #   value: dict of date -> {"seconds": ..., "rate": ...}
+        # Maps each activity id to the seconds and rate of every date.
         per_activity: dict[int, dict[str, dict[str, Fraction]]] = {}
         for entry_data in api.get_time_entries(
             options.start, options.end, user.id, customer.id, project_id=project.id

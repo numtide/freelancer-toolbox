@@ -479,8 +479,8 @@ def main() -> None:
     # Debug logging — never emit the API token. The "***" here is a redaction
     # placeholder, not a credential (hence the S106 suppression).
     safe_options = replace(options, token="***") if options.token else options  # noqa: S106
-    logger.debug(f"Options: {safe_options}")
-    logger.debug(f"Command: {options.command}")
+    logger.debug("Options: %s", safe_options)
+    logger.debug("Command: %s", options.command)
 
     if not options.command:
         # Create parser just for help

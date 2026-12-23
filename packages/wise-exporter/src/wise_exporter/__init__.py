@@ -184,7 +184,7 @@ The public keys management page can be accessed via the "Manage public keys" but
 ccount settings.
 """
         die(msg)
-    today = datetime.today()
+    today = datetime.now().astimezone()
     if args.month and (args.start or args.end):
         print("--month flag conflicts with --start and --end", file=sys.stderr)
         sys.exit(1)

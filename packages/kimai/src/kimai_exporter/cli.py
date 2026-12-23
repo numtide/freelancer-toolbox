@@ -6,7 +6,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from fractions import Fraction
 
 import kimai
@@ -46,12 +46,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--start",
-        type=lambda s: datetime.strptime(s + "T00:00:00", "%Y-%m-%dT%H:%M:%S"),
+        type=lambda s: datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=UTC),
         help="Start date i.e. YYYY-MM-DD",
     )
     parser.add_argument(
         "--end",
-        type=lambda s: datetime.strptime(s + "T00:00:00", "%Y-%m-%dT%H:%M:%S"),
+        type=lambda s: datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=UTC),
         help="End date i.e. YYYY-MM-DD",
     )
     parser.add_argument(
@@ -102,7 +102,7 @@ def parse_args() -> argparse.Namespace:
     if missing:
         parser.error("Missing required configuration: " + ", ".join(missing))
 
-    today = datetime.today()
+    today = datetime.now().astimezone()
     if args.month and (args.start or args.end):
         print("--month flag conflicts with --start and --end", file=sys.stderr)
         sys.exit(1)
@@ -111,8 +111,8 @@ def parse_args() -> argparse.Namespace:
         if args.year:
             year = args.year
         _, last_day = calendar.monthrange(year, args.month)
-        args.start = datetime(year, args.month, 1, 0, 0, 0)
-        args.end = datetime(year, args.month, last_day, 23, 59, 59)
+        args.start = datetime(year, args.month, 1, 0, 0, 0, tzinfo=UTC)
+        args.end = datetime(year, args.month, last_day, 23, 59, 59, tzinfo=UTC)
     elif (args.start and not args.end) or (args.end and not args.start):
         print("both --start and --end flag must be passed", file=sys.stderr)
         sys.exit(1)

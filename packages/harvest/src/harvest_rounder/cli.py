@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 import urllib.error
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from fractions import Fraction
 
 from harvest import get_current_user
@@ -89,7 +89,7 @@ def parse_args() -> argparse.Namespace:
             "--harvest-bearer-token."
         )
 
-    today = datetime.today()
+    today = datetime.now().astimezone()
 
     # Default to the past 4 weeks (28 days) starting from today
     if not args.start and not args.end:
@@ -107,7 +107,7 @@ def parse_args() -> argparse.Namespace:
         for name in ("start", "end"):
             value = getattr(args, name)
             try:
-                parsed = datetime.strptime(value, "%Y-%m-%d")
+                parsed = datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=UTC)
             except ValueError:
                 parser.error(f"--{name} must be YYYY-MM-DD, got {value!r}")
             setattr(args, name, parsed.strftime("%Y-%m-%d"))

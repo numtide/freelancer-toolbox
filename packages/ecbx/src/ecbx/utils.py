@@ -1,7 +1,7 @@
 """Common utilities for ECB exchange rate operations."""
 
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import requests
 from rich.console import Console
@@ -11,7 +11,7 @@ from .constants import ECB_NAMESPACE
 console = Console()
 
 
-def get_last_business_day(date_obj: datetime) -> datetime:
+def get_last_business_day(date_obj: date) -> date:
     """
     Gets the last business day (Monday to Friday) before or on the given date.
     """
@@ -64,15 +64,15 @@ def format_date(date_str: str | None) -> str | None:
     return date_str
 
 
-def parse_date(date_str: str | None) -> datetime | None:
-    """Parses a date string to a datetime object."""
+def parse_date(date_str: str | None) -> date | None:
+    """Parses a date string to a date object."""
     if not date_str:
         return None
     try:
         formatted = format_date(date_str)
         if formatted is None:
             return None
-        return datetime.strptime(formatted, "%Y-%m-%d")
+        return datetime.strptime(formatted, "%Y-%m-%d").replace(tzinfo=UTC).date()
     except ValueError:
         console.print(
             f"[bold red]Error: Invalid date format: {date_str}. Use YYYY-MM-DD[/bold red]"

@@ -212,9 +212,14 @@ def import_record(
         return
 
     import_state.add(transaction_id)
-    # What timezone is this?
-    created_on = dt.datetime.strptime(record["Created on"], "%Y-%m-%d %H:%M:%S")
-    finished_on = dt.datetime.strptime(record["Finished on"], "%Y-%m-%d %H:%M:%S")
+    # The export does not state a timezone. create_transaction() sends the time
+    # to SevDesk as UTC, so treat it as such.
+    created_on = dt.datetime.strptime(
+        record["Created on"], "%Y-%m-%d %H:%M:%S"
+    ).replace(tzinfo=dt.UTC)
+    finished_on = dt.datetime.strptime(
+        record["Finished on"], "%Y-%m-%d %H:%M:%S"
+    ).replace(tzinfo=dt.UTC)
     if created_on > finished_on:
         print(
             f"WARNING: Transaction {transaction_id} has created_on > finished_on, skipping",

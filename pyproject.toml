@@ -12,8 +12,6 @@ ignore = [
   # Missing copyright notice, no file here carries one
   "CPY001",
 
-  "DTZ", # we don't care about timezone stuff
-
   # Dynamically typed expressions (typing.Any)
   "ANN401",
   # Trailing comma missing

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import click
@@ -69,8 +69,8 @@ def test_resolve_period_overrides_win() -> None:
     """--period-start/--period-end take precedence over the month bounds."""
     start, end = _resolve_period(
         "2026-06",
-        datetime(2026, 6, 10),
-        datetime(2026, 6, 25),
+        datetime(2026, 6, 10, tzinfo=UTC),
+        datetime(2026, 6, 25, tzinfo=UTC),
     )
     assert start == date(2026, 6, 10)
     assert end == date(2026, 6, 25)

@@ -66,8 +66,8 @@ def main(
         invoice_number,
         accounting_category,
         vat_percent,
-        issue_date or datetime.now(),
-        due_date or datetime.now(),
+        issue_date or datetime.now().astimezone(),
+        due_date or datetime.now().astimezone(),
         notes,
     )
 

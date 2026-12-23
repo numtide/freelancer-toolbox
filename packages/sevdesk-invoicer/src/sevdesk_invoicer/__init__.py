@@ -8,7 +8,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -131,8 +131,8 @@ def create_invoice(
         raise ValueError(msg)
     current_user = user_resp["objects"][0]
 
-    start = datetime.strptime(str(tasks[0]["start_date"]), "%Y%m%d")
-    end = datetime.strptime(str(tasks[0]["end_date"]), "%Y%m%d")
+    start = datetime.strptime(str(tasks[0]["start_date"]), "%Y%m%d").replace(tzinfo=UTC)
+    end = datetime.strptime(str(tasks[0]["end_date"]), "%Y%m%d").replace(tzinfo=UTC)
     currency = tasks[0]["target_currency"]
     agency = tasks[0]["agency"]
     # Older exports use a dash for "no agency"
@@ -161,7 +161,7 @@ def create_invoice(
         delivery_date=start,
         delivery_date_until=end,
         currency=currency,
-        invoice_date=datetime.now(),
+        invoice_date=datetime.now().astimezone(),
         time_to_pay=days_until_payment,
         contact_person={"id": current_user["id"], "objectName": "SevUser"},
     )

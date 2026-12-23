@@ -73,24 +73,24 @@ def as_csv(
         for client_name, client in user.clients.items():
             for task_name, task in client.tasks.items():
                 writer.writerow(
-                    dict(
-                        user=user_name,
-                        start_date=start_date,
-                        end_date=end_date,
-                        agency=task.agency,
-                        client=client_name,
-                        task=task_name,
-                        rounded_hours=float(task.rounded_hours),
-                        source_hourly_rate=round_cents(task.hourly_rate),
-                        source_cost=round_cents(task.cost),
-                        source_currency=task.currency,
-                        target_hourly_rate=round_cents(
+                    {
+                        "user": user_name,
+                        "start_date": start_date,
+                        "end_date": end_date,
+                        "agency": task.agency,
+                        "client": client_name,
+                        "task": task_name,
+                        "rounded_hours": float(task.rounded_hours),
+                        "source_hourly_rate": round_cents(task.hourly_rate),
+                        "source_cost": round_cents(task.cost),
+                        "source_currency": task.currency,
+                        "target_hourly_rate": round_cents(
                             task.converted_hourly_rate(currency)
                         ),
-                        target_cost=round_cents(task.converted_cost(currency)),
-                        target_currency=currency,
-                        exchange_rate=float(task.exchange_rate(currency)),
-                    )
+                        "target_cost": round_cents(task.converted_cost(currency)),
+                        "target_currency": currency,
+                        "exchange_rate": float(task.exchange_rate(currency)),
+                    }
                 )
 
 
@@ -105,24 +105,24 @@ def as_json(
         for client_name, client in user.clients.items():
             for task_name, task in client.tasks.items():
                 data.append(
-                    dict(
-                        user=user_name,
-                        start_date=start_date,
-                        end_date=end_date,
-                        agency=task.agency,
-                        client=client_name,
-                        task=task_name,
-                        rounded_hours=float(task.rounded_hours),
-                        source_hourly_rate=round_cents(task.hourly_rate),
-                        source_cost=round_cents(task.cost),
-                        source_currency=task.currency,
-                        target_hourly_rate=round_cents(
+                    {
+                        "user": user_name,
+                        "start_date": start_date,
+                        "end_date": end_date,
+                        "agency": task.agency,
+                        "client": client_name,
+                        "task": task_name,
+                        "rounded_hours": float(task.rounded_hours),
+                        "source_hourly_rate": round_cents(task.hourly_rate),
+                        "source_cost": round_cents(task.cost),
+                        "source_currency": task.currency,
+                        "target_hourly_rate": round_cents(
                             task.converted_hourly_rate(currency)
                         ),
-                        target_cost=round_cents(task.converted_cost(currency)),
-                        target_currency=currency,
-                        exchange_rate=float(task.exchange_rate(currency)),
-                    )
+                        "target_cost": round_cents(task.converted_cost(currency)),
+                        "target_currency": currency,
+                        "exchange_rate": float(task.exchange_rate(currency)),
+                    }
                 )
     json.dump(data, sys.stdout, indent=4, sort_keys=True)
 

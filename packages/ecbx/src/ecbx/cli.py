@@ -15,7 +15,7 @@ from .utils import console, format_date
 
 
 def validate_date(
-    ctx: click.Context, param: click.Parameter, value: str | None
+    _ctx: click.Context, _param: click.Parameter, value: str | None
 ) -> str | None:
     """Validate and format date parameter."""
     if not value:

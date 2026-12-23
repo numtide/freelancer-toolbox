@@ -128,7 +128,7 @@ def format_date(date_str: str) -> str:
     return date_str
 
 
-def print_entry(entry: TimeEntry, show_diff: bool = True) -> None:
+def print_entry(entry: TimeEntry, *, show_diff: bool = True) -> None:
     """Print a time entry."""
     diff_str = ""
     if show_diff and entry.needs_rounding:

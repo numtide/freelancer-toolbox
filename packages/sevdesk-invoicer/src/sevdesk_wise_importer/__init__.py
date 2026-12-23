@@ -126,10 +126,7 @@ class Accounts:
                 self.cache[currency] = new_account_id
                 print(f"Successfully created check account with ID: {new_account_id}")
                 return new_account_id
-            else:
-                die(
-                    f"Failed to create check account: unexpected response format: {res}"
-                )
+            die(f"Failed to create check account: unexpected response format: {res}")
         except SevDeskError as e:
             die(f"Failed to create check account: {e}")
 
@@ -148,18 +145,17 @@ def import_record(
     import_state: set[str],
     ignore_currencies: set[str],
     neutral_currencies: list[NeutralTransactionCurrencies],
+    *,
     dry_run: bool = False,
 ) -> None:
     status = record["Status"]
     if status == "REFUNDED":
         print(f"Skipping refunded transaction {record['ID']}")
         return
-    elif status == "CANCELLED":
+    if status == "CANCELLED":
         print(f"Skipping cancelled transaction {record['ID']}")
         return
-    elif status == "COMPLETED":
-        pass
-    else:
+    if status != "COMPLETED":
         die(f"Unknown status '{status}'")
     direction = record["Direction"]
     if direction == "IN":

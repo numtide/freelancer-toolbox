@@ -118,7 +118,7 @@ def line_item(
 def create_invoice(
     api_token: str,
     customer_name: str | None,
-    payment_method: str | None,
+    payment_method: str | None,  # noqa: ARG001 — not passed on to SevDesk yet
     tasks: list[dict[str, Any]],
     days_until_payment: int = 30,
 ) -> None:
@@ -135,7 +135,7 @@ def create_invoice(
     end = datetime.strptime(str(tasks[0]["end_date"]), "%Y%m%d")
     currency = tasks[0]["target_currency"]
     agency = tasks[0]["agency"]
-    # agency == "-" is legacy
+    # Older exports use a dash for "no agency"
     has_agency = agency not in {"-", "none"}
     if customer_name:
         billing_target = customer_name

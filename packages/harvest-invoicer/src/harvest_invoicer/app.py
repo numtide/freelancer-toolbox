@@ -169,7 +169,7 @@ def _make_invoice(
     period_end: date | None = None,
 ) -> Invoice:
     """Construct the initial Invoice from lines and defaults."""
-    today = date.today()
+    today = datetime.now().astimezone().date()
     due = today + timedelta(days=payment_term_days)
     legal_note = issuer.get("legal_note")
     return Invoice(

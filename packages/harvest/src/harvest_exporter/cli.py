@@ -106,7 +106,7 @@ def parse_args() -> argparse.Namespace:
             "--harvest-bearer-token."
         )
 
-    today = datetime.today()
+    today = datetime.now().astimezone()
 
     # Handle date range logic
     if args.months and (args.start or args.end):

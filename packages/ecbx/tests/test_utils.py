@@ -1,7 +1,7 @@
 """Tests for utils module."""
 
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import date
 from typing import Any
 from unittest.mock import Mock, patch
 
@@ -21,24 +21,24 @@ class TestGetLastBusinessDay:
 
     def test_monday_returns_monday(self) -> None:
         """Monday should return itself."""
-        monday = datetime(2024, 1, 1)  # Monday
+        monday = date(2024, 1, 1)  # Monday
         assert get_last_business_day(monday) == monday
 
     def test_friday_returns_friday(self) -> None:
         """Friday should return itself."""
-        friday = datetime(2024, 1, 5)  # Friday
+        friday = date(2024, 1, 5)  # Friday
         assert get_last_business_day(friday) == friday
 
     def test_saturday_returns_friday(self) -> None:
         """Saturday should return previous Friday."""
-        saturday = datetime(2024, 1, 6)  # Saturday
-        expected = datetime(2024, 1, 5)  # Friday
+        saturday = date(2024, 1, 6)  # Saturday
+        expected = date(2024, 1, 5)  # Friday
         assert get_last_business_day(saturday) == expected
 
     def test_sunday_returns_friday(self) -> None:
         """Sunday should return previous Friday."""
-        sunday = datetime(2024, 1, 7)  # Sunday
-        expected = datetime(2024, 1, 5)  # Friday
+        sunday = date(2024, 1, 7)  # Sunday
+        expected = date(2024, 1, 5)  # Friday
         assert get_last_business_day(sunday) == expected
 
 
@@ -167,12 +167,12 @@ class TestParseDate:
     def test_valid_date_string(self) -> None:
         """Test parsing valid date string."""
         result = parse_date("2024-01-15")
-        assert result == datetime(2024, 1, 15)
+        assert result == date(2024, 1, 15)
 
     def test_compact_date_format(self) -> None:
         """Test parsing compact date format."""
         result = parse_date("20240115")
-        assert result == datetime(2024, 1, 15)
+        assert result == date(2024, 1, 15)
 
     def test_none_input(self) -> None:
         """Test None input."""

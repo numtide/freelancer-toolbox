@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import calendar
 import os
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import click
 
@@ -13,7 +13,7 @@ from harvest_invoicer.model import COST_TOLERANCE, InvoiceLine
 
 def _previous_month() -> str:
     """Return the previous calendar month as ``YYYY-MM``."""
-    today = date.today()
+    today = datetime.now().astimezone().date()
     if today.month == 1:
         return f"{today.year - 1}-12"
     return f"{today.year}-{today.month - 1:02d}"
@@ -25,7 +25,7 @@ def parse_month(month_str: str) -> tuple[str, str]:
     Returns dates as ``YYYY-MM-DD`` strings suitable for the Harvest API.
     """
     try:
-        parsed = datetime.strptime(month_str, "%Y-%m")
+        parsed = datetime.strptime(month_str, "%Y-%m").replace(tzinfo=UTC)
     except ValueError:
         msg = f"Invalid month format '{month_str}'. Expected YYYY-MM."
         raise click.ClickException(msg) from None

@@ -419,7 +419,7 @@ def _serve_waitress(app: object, host: str, port: int, threads: int) -> None:
 
 
 def _previous_month() -> str:
-    today = date.today()
+    today = datetime.now().astimezone().date()
     if today.month == 1:
         return f"{today.year - 1}-12"
     return f"{today.year}-{today.month - 1:02d}"
@@ -451,7 +451,7 @@ def _build_invoice(
     period_start: date | None = None,
     period_end: date | None = None,
 ) -> Invoice:
-    today = date.today()
+    today = datetime.now().astimezone().date()
     due = today + timedelta(days=payment_term_days)
     legal_note = issuer.get("legal_note")
     return Invoice(

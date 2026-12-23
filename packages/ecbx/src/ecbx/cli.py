@@ -1,7 +1,7 @@
 """CLI interface for ecbx."""
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 
 import click
@@ -25,7 +25,7 @@ def validate_date(
         msg = f"Invalid date format: {value}. Use YYYY-MM-DD"
         raise click.BadParameter(msg)
     try:
-        datetime.strptime(formatted, "%Y-%m-%d")
+        datetime.strptime(formatted, "%Y-%m-%d").replace(tzinfo=UTC)
     except ValueError as err:
         msg = f"Invalid date format: {value}. Use YYYY-MM-DD"
         raise click.BadParameter(msg) from err
